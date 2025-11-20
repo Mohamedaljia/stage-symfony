@@ -1,0 +1,88 @@
+{% extends 'viewer/base.html.twig' %}
+
+{% block title %}VLANs{% endblock %}
+
+{% block body %}
+<!-- Header with Logo and Navigation -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <img src="{{ asset('assets/fronte/public/images/pinwheel-logo.png') }}" alt="Pinwheel" />
+        <span class="logo-text">Pinwheel</span>
+      </div>
+       <nav class="nav">
+        <a href="{{ path('app_home') }}" class="nav-link">Home</a>
+        <a href="{{ path('app_devices_public') }}" class="nav-link">Devices</a>
+        <a href="{{ path('app_vlan_public') }}" class="nav-link active">VLANs</a>
+        <a href="{{ path('app_inter_public') }}" class="nav-link ">Interfaces</a>
+      </nav>
+      <button class="btn btn-signup">Sign Up Now</button>
+    </div>
+  </div>
+  </header>
+
+<!-- Main Content Section (hero-like) -->
+<section class="main-content">
+  <div class="container">
+    <div class="content-grid">
+      <div class="left-content">
+        <h1 class="main-title">Structured VLAN Management</h1>
+        <p class="main-description">Browse all VLANs configured in the network, including tags and descriptions.</p>
+        <a class="btn btn-download" href="{{ path('app_devices_public') }}">View Devices</a>
+      </div>
+      <div class="right-content">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>VLANs Summary</h3>
+          </div>
+          <div class="chart-container">
+            <div style="text-align:center; color:#6b7280;">
+              <div style="font-size:48px; font-weight:700; color:#1f2937;">{{ totalVlans }}</div>
+              <div>Total VLANs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VLANs Table -->
+<section class="section">
+  <div class="container">
+    <div class="mt-10" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse: collapse; background: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); border-radius: 12px; overflow: hidden;">
+        <thead>
+          <tr style="background: #f9fafb; text-align: left;">
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">ID</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Name</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Tag</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if vlans is not empty %}
+            {% for vlan in vlans %}
+              <tr style="border-top: 1px solid #f3f4f6;">
+                <td style="padding: 12px 16px; color:#6b7280;">{{ vlan.id }}</td>
+                <td style="padding: 12px 16px; color:#1f2937; font-weight:600;">{{ vlan.name }}</td>
+                <td style="padding: 12px 16px;">
+                  <span style="display:inline-block; background:#eef2ff; color:#4338ca; padding:4px 10px; border-radius:999px; font-weight:600;">{{ vlan.tag }}</span>
+                </td>
+                <td style="padding: 12px 16px; color:#6b7280;">{{ vlan.description }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="4" style="padding: 20px; text-align:center; color:#6b7280;">No VLANs available.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+

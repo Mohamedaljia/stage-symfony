@@ -1,0 +1,26 @@
+<form method="post">
+    <div>
+        <label for="nom">Nom:</label>
+        <input type="text" id="nom" name="nom" required>
+    </div>
+    <div>
+        <label for="prenom">Prénom:</label>
+        <input type="text" id="prenom" name="prenom" required>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div>
+        <label for="mdp">Mot de passe:</label>
+        <input type="password" id="mdp" name="mdp" required>
+    </div>
+    <div>
+        <label for="roles">Rôle:</label>
+        <select id="roles" name="roles" required>
+            <option value="ROLE_viewer">viewer</option>
+            <option value="ROLE_inginer>inginer</option>
+        </select>
+    </div>
+    <button class="btn">{{ button_label|default('Save') }}</button>
+</form>

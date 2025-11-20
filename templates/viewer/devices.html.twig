@@ -1,0 +1,301 @@
+{% extends 'viewer/base.html.twig' %}
+
+{% block title %}Our Devices{% endblock %}
+
+{% block body %}
+<!-- Header with Logo and Navigation -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="{{ asset('assets/fronte/public/images/pinwheel-logo.png') }}" alt="Pinwheel" />
+        <span class="logo-text">COFICAB</span>
+      </div>
+      
+      <!-- Navigation -->
+        <nav class="nav">
+        <a href="{{ path('app_home') }}" class="nav-link">Home</a>
+        <a href="{{ path('app_devices_public') }}" class="nav-link active">Devices</a>
+        <a href="{{ path('app_vlan_public') }}" class="nav-link">VLANs</a>
+        <a href="{{ path('app_inter_public') }}" class="nav-link ">Interfaces</a>
+      </nav>
+      
+      <!-- Sign Up Button -->
+      <button class="btn btn-signup">Sign Up Now</button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content Section -->
+<section class="main-content">
+  <div class="container">
+    <div class="content-grid">
+      <!-- Left Content -->
+      <div class="left-content">
+        <h1 class="main-title">Scale design & dev operations with Network Devices</h1>
+        <p class="main-description">
+          A fully integrated suite of network devices, routers, switches, and infrastructure equipment that power our network operations with reliable connectivity and optimal performance.
+        </p>
+        <a class="btn btn-download" href="{{ path('app_devices_public') }}">View Our Devices</a>
+      </div>
+      
+      <!-- Right Content - Charts -->
+      <div class="right-content">
+        <!-- Net Income Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Device Status</h3>
+            <div class="chart-controls">
+              <select class="chart-select">
+                <option>Monthly</option>
+                <option>Weekly</option>
+              </select>
+              <select class="chart-select">
+                <option>Last Year</option>
+                <option>This Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="deviceStatusChart" width="300" height="200"></canvas>
+          </div>
+        </div>
+        
+        <!-- Progress Bars -->
+        <div class="progress-card">
+          <div class="progress-item">
+            <div class="progress-label">Active Devices</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: {{ (activeDevices / totalDevices * 100)|round }}%"></div>
+            </div>
+            <div class="progress-text">{{ activeDevices }} of {{ totalDevices }}</div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label">Online Devices</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: {{ (activeDevices / totalDevices * 100)|round }}%"></div>
+            </div>
+            <div class="progress-text">{{ activeDevices }} of {{ totalDevices }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Devices Grid Section -->
+<section id="devices-grid" class="section devices-grid">
+  <div class="container">
+    <div class="row justify-between text-center lg:text-start">
+      <div class="lg:col-6">
+        <h2>Network Infrastructure</h2>
+      </div>
+      <div class="mt-6 lg:col-5 lg:mt-0">
+        <p>
+          Our network infrastructure consists of high-quality devices from leading manufacturers, 
+          ensuring reliable connectivity and optimal performance for all our operations.
+        </p>
+      </div>
+    </div>
+
+    <div class="devices-grid-container mt-10">
+      {% if devices|length > 0 %}
+        <div class="devices-grid">
+          {% for device in devices %}
+            <div class="device-card">
+              <div class="device-image">
+                {% if device.image %}
+                  <img src="{{ asset('uploads/devices/' ~ device.image) }}" alt="{{ device.name }}" />
+                {% else %}
+                  <img src="{{ asset('assets/fronte/public/images/placeholder-image.jpg') }}" alt="{{ device.name }}" />
+                {% endif %}
+                <div class="device-status {% if device.status|lower == 'active' or device.status|lower == 'online' %}active{% elseif device.status|lower == 'inactive' or device.status|lower == 'offline' %}inactive{% else %}maintenance{% endif %}">
+                  <span class="status-dot"></span>
+                  {{ device.status }}
+                </div>
+              </div>
+              <div class="device-info">
+                <h3 class="device-name">{{ device.name }}</h3>
+                <p class="device-model">{{ device.manufacturer }} {{ device.model }}</p>
+                <div class="device-details">
+                  <div class="detail-item">
+                    <span class="detail-label">IP Address:</span>
+                    <span class="detail-value">{{ device.ipAddress }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Location:</span>
+                    <span class="detail-value">{{ device.location }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Firmware:</span>
+                    <span class="detail-value">v{{ device.firmwareVersion }}</span>
+                  </div>
+                </div>
+                <div class="device-actions">
+                  <button class="btn btn-primary" onclick="showDeviceDetails({{ device.id }}, '{{ device.name }}', '{{ device.manufacturer }}', '{{ device.model }}', '{{ device.ipAddress }}', '{{ device.location }}', '{{ device.status }}', '{{ device.firmwareVersion }}')">View Details</button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="no-devices">
+          <div class="no-devices-content">
+            <img src="{{ asset('assets/fronte/public/images/icons/feature-icon-1.svg') }}" alt="No Devices" />
+            <h3>No Devices Available</h3>
+            <p>There are currently no devices in our inventory. Please check back later.</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Device Statistics -->
+    <div class="device-stats mt-12">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="{{ asset('assets/fronte/public/images/icons/feature-icon-2.svg') }}" alt="Total Devices" />
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ totalDevices }}</h3>
+            <p class="stat-label">Total Devices</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="{{ asset('assets/fronte/public/images/icons/feature-icon-3.svg') }}" alt="Active Devices" />
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ activeDevices }}</h3>
+            <p class="stat-label">Active Devices</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="{{ asset('assets/fronte/public/images/icons/feature-icon-4.svg') }}" alt="Manufacturers" />
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ uniqueManufacturers }}</h3>
+            <p class="stat-label">Manufacturers</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="{{ asset('assets/fronte/public/images/icons/feature-icon-5.svg') }}" alt="Locations" />
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-number">{{ uniqueLocations }}</h3>
+            <p class="stat-label">Locations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Device Details Modal -->
+<div id="deviceModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalDeviceName"></h2>
+      <span class="close" onclick="closeDeviceModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="device-detail-grid">
+        <div class="detail-row">
+          <span class="detail-label">Manufacturer:</span>
+          <span id="modalManufacturer" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Model:</span>
+          <span id="modalModel" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">IP Address:</span>
+          <span id="modalIpAddress" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Location:</span>
+          <span id="modalLocation" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Status:</span>
+          <span id="modalStatus" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Firmware Version:</span>
+          <span id="modalFirmware" class="detail-value"></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeDeviceModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showDeviceDetails(id, name, manufacturer, model, ipAddress, location, status, firmwareVersion) {
+  document.getElementById('modalDeviceName').textContent = name;
+  document.getElementById('modalManufacturer').textContent = manufacturer;
+  document.getElementById('modalModel').textContent = model;
+  document.getElementById('modalIpAddress').textContent = ipAddress;
+  document.getElementById('modalLocation').textContent = location;
+  document.getElementById('modalStatus').textContent = status;
+  document.getElementById('modalFirmware').textContent = 'v' + firmwareVersion;
+  
+  document.getElementById('deviceModal').style.display = 'block';
+}
+
+function closeDeviceModal() {
+  document.getElementById('deviceModal').style.display = 'none';
+}
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+  const modal = document.getElementById('deviceModal');
+  if (event.target == modal) {
+    modal.style.display = 'none';
+  }
+}
+
+// Simple chart for device status
+document.addEventListener('DOMContentLoaded', function() {
+  const canvas = document.getElementById('deviceStatusChart');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    
+    // Draw a simple bar chart
+    const data = [{{ activeDevices }}, {{ totalDevices - activeDevices }}];
+    const labels = ['Active', 'Inactive'];
+    const colors = ['#10b981', '#ef4444'];
+    
+    const barWidth = 40;
+    const barSpacing = 20;
+    const startX = 50;
+    const startY = 150;
+    const maxHeight = 100;
+    
+    data.forEach((value, index) => {
+      const height = (value / {{ totalDevices }}) * maxHeight;
+      const x = startX + index * (barWidth + barSpacing);
+      const y = startY - height;
+      
+      ctx.fillStyle = colors[index];
+      ctx.fillRect(x, y, barWidth, height);
+      
+      // Draw label
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText(labels[index], x + barWidth/2, startY + 20);
+      ctx.fillText(value, x + barWidth/2, y - 10);
+    });
+  }
+});
+</script>
+{% endblock %}

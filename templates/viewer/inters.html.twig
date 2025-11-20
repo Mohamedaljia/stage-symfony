@@ -1,0 +1,100 @@
+{% extends 'viewer/base.html.twig' %}
+
+{% block title %}Interfaces{% endblock %}
+
+{% block body %}
+<!-- Header with Logo and Navigation -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <img src="{{ asset('assets/fronte/public/images/pinwheel-logo.png') }}" alt="Pinwheel" />
+        <span class="logo-text">Pinwheel</span>
+      </div>
+      <nav class="nav">
+        <a href="{{ path('app_home') }}" class="nav-link">Home</a>
+        <a href="{{ path('app_devices_public') }}" class="nav-link">Devices</a>
+        <a href="{{ path('app_vlan_public') }}" class="nav-link">VLANs</a>
+        <a href="{{ path('app_inter_public') }}" class="nav-link active">Interfaces</a>
+      </nav>
+      <button class="btn btn-signup">Sign Up Now</button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content Section (hero-like) -->
+<section class="main-content">
+  <div class="container">
+    <div class="content-grid">
+      <div class="left-content">
+        <h1 class="main-title">Network Interfaces Overview</h1>
+        <p class="main-description">List of all interfaces with device, VLAN, IP, status and speed.</p>
+        <a class="btn btn-download" href="{{ path('app_devices_public') }}">View Devices</a>
+      </div>
+      <div class="right-content">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Interfaces Summary</h3>
+          </div>
+          <div class="chart-container">
+            <div style="text-align:center; color:#6b7280;">
+              <div style="font-size:48px; font-weight:700; color:#1f2937;">{{ totalInterfaces }}</div>
+              <div>Total Interfaces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interfaces Table -->
+<section class="section">
+  <div class="container">
+    <div class="mt-10" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse: collapse; background: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); border-radius: 12px; overflow: hidden;">
+        <thead>
+          <tr style="background: #f9fafb; text-align: left;">
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">ID</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Name</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Device</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">VLAN</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">IP Address</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Status</th>
+            <th style="padding: 14px 16px; font-weight: 700; color:#374151;">Speed (Mbps)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if interfaces is not empty %}
+            {% for i in interfaces %}
+              <tr style="border-top: 1px solid #f3f4f6;">
+                <td style="padding: 12px 16px; color:#6b7280;">{{ i.id }}</td>
+                <td style="padding: 12px 16px; color:#1f2937; font-weight:600;">{{ i.name }}</td>
+                <td style="padding: 12px 16px; color:#6b7280;">{{ i.device ? i.device.name : '-' }}</td>
+                <td style="padding: 12px 16px;">
+                  {% if i.vlan %}
+                    <span style="display:inline-block; background:#eef2ff; color:#4338ca; padding:4px 10px; border-radius:999px; font-weight:600;">{{ i.vlan.tag }}</span>
+                  {% else %}-{% endif %}
+                </td>
+                <td style="padding: 12px 16px; color:#6b7280;">{{ i.ipAddress }}</td>
+                <td style="padding: 12px 16px;">
+                  <span style="display:inline-flex; align-items:center; gap:6px; font-weight:600; color:{% if i.status|lower in ['active','up','online'] %}#10b981{% elseif i.status|lower in ['down','offline'] %}#ef4444{% else %}#f59e0b{% endif %};">
+                    <span style="width:8px;height:8px;border-radius:50%;background:currentColor;"></span>{{ i.status }}
+                  </span>
+                </td>
+                <td style="padding: 12px 16px; color:#6b7280;">{{ i.speed }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" style="padding: 20px; text-align:center; color:#6b7280;">No interfaces available.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+

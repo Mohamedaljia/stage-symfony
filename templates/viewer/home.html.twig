@@ -1,0 +1,567 @@
+{% extends 'viewer/base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block stylesheets %}
+<style>
+  .hero-circle {
+    position: absolute;
+    top: -200px;
+    right: -250px;
+    width: 1100px;
+    height: 1100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b, #f97316);
+    z-index: -1;
+  }
+  .hero-wrapper { position: relative; }
+  .chart-card.mock { position: relative; }
+  .mini-stats-card {
+    position: absolute;
+    left: -40px;
+    bottom: -30px;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    padding: 0.75rem 1rem;
+    width: 220px;
+  }
+  .mini-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: #374151; }
+  .mini-bar { height: 6px; background: #f3f4f6; border-radius: 9999px; overflow: hidden; margin-top: 6px; }
+  .mini-fill-1 { height: 100%; width: 78%; background: #f59e0b; }
+  .mini-fill-2 { height: 100%; width: 36%; background: #f472b6; }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- Header with Logo and Navigation -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="{{ asset('assets/fronte/public/images/pinwheel-logo.png') }}" alt="COFICAB" />
+        <span class="logo-text">COFICAB</span>
+      </div>
+      
+      <!-- Navigation -->
+        <nav class="nav">
+        <a href="{{ path('app_home') }}" class="nav-link active">Home</a>
+        <a href="{{ path('app_devices_public') }}" class="nav-link">Devices</a>
+        <a href="{{ path('app_vlan_public') }}" class="nav-link">VLANs</a>
+        <a href="{{ path('app_inter_public') }}" class="nav-link ">Interfaces</a>
+      </nav>
+      
+      <!-- Right actions: notification + Sign Up -->
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <a href="{{ path('app_devices_public') }}" style="position:relative; text-decoration:none;">
+          <span style="display:inline-flex; align-items:center; gap:8px; color:#374151; font-weight:600;">
+            <img src="{{ asset('assets/fronte/public/images/icons/bell.svg') }}" alt="Notifications" style="width:20px;height:20px; filter: grayscale(100%);"/>
+            Devices
+          </span>
+          {% if hasNewDevices is defined and hasNewDevices %}
+            <span style="position:absolute; top:-6px; right:-6px; width:10px; height:10px; background:#ef4444; border-radius:9999px; box-shadow:0 0 0 2px white;"></span>
+            <span style="position:absolute; top:24px; right:-6px; background:white; border:1px solid #e5e7eb; padding:6px 10px; border-radius:8px; color:#374151; font-size:12px; white-space:nowrap; display:none;" class="devices-tooltip">
+              {{ newDevicesCount|default(0) }} new device(s) today
+            </span>
+            <script>
+              (function(){
+                const link = document.currentScript.parentElement;
+                const tip = link.querySelector('.devices-tooltip');
+                link.addEventListener('mouseenter', ()=>{ tip && (tip.style.display='block'); });
+                link.addEventListener('mouseleave', ()=>{ tip && (tip.style.display='none'); });
+              })();
+            </script>
+          {% endif %}
+        </a>
+        <button class="btn btn-signup">Sign Up Now</button>
+        <a class="btn btn-signup" href="{{ path('app_logout') }}">Logout</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="main-content">
+  <div class="container hero-wrapper">
+    <div class="hero-circle"></div>
+    <div class="content-grid">
+      <!-- Left column -->
+      <div class="left-content">
+        <h1 class="main-title">Scale design & dev operations with COFICAB</h1>
+        <p class="main-description">
+          A fully integrated suite of authentication & authoriz products, Stytch's platform removes the headache of.
+        </p>
+        <a class="btn btn-download" href="{{ path('app_devices_public') }}">View Our Devices</a>
+      </div>
+      
+      <!-- Right column -->
+      <div class="right-content">
+        <div class="chart-card mock">
+          <div class="chart-header">
+            <h3>Net Income</h3>
+            <div class="chart-controls">
+              <select class="chart-select"><option>Monthly</option></select>
+              <select class="chart-select"><option>Last Year</option></select>
+            </div>
+          </div>
+          <div class="chart-container">
+            <img class="w-full object-contain" src="{{ asset('assets/fronte/public/images/sells-by-country.png') }}" alt="Chart" />
+          </div>
+          <!-- Floating mini stats like in screenshot -->
+          <div class="mini-stats-card">
+            <div class="mini-row"><span>Russia</span><span>$829,910 of $1M</span></div>
+            <div class="mini-bar"><div class="mini-fill-1"></div></div>
+            <div style="height:10px"></div>
+            <div class="mini-row"><span>Algeria</span><span>$128,602 of $1M</span></div>
+            <div class="mini-bar"><div class="mini-fill-2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key features -->
+<section class="section key-feature relative">
+  <img
+    class="absolute left-0 top-0 -z-[1] -translate-y-1/2"
+    src="{{ asset('assets/fronte/public/images/icons/feature-shape.svg') }}"
+    alt=""
+  />
+  <div class="container">
+    <div class="row justify-between text-center lg:text-start">
+      <div class="lg:col-5">
+        <h2>The Highlighting Part Of Our Solution</h2>
+      </div>
+      <div class="mt-6 lg:col-5 lg:mt-0">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi egestas
+          Werat viverra id et aliquet. vulputate egestas sollicitudin .
+        </p>
+      </div>
+    </div>
+    <div
+      class="key-feature-grid mt-10 grid grid-cols-2 gap-7 md:grid-cols-3 xl:grid-cols-4"
+    >
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Live Caption</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-1.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Smart Reply</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-2.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Sound Amplifier</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-3.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Gesture Navigation</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-4.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Dark Theme</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-5.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Privacy Controls</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-6.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Location Controls</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-7.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Security Updates</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-8.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Focus Mode</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-9.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+      <div
+        class="flex flex-col justify-between rounded-lg bg-white p-5 shadow-lg"
+      >
+        <div>
+          <h3 class="h4 text-xl lg:text-2xl">Family Link</h3>
+          <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+        </div>
+        <span class="icon mt-4">
+          <img
+            class="objec-contain"
+            src="{{ asset('assets/fronte/public/images/icons/feature-icon-10.svg') }}"
+            alt=""
+          />
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ./end Key features -->
+
+<!-- Services -->
+<section class="section services">
+  <div class="container">
+    <div class="tab row gx-5 items-center" data-tab-group="integration-tab">
+      <div class="lg:col-7 lg:order-2">
+        <div class="tab-content" data-tab-content>
+          <div class="tab-content-panel active" data-tab-panel="0">
+            <img
+              class="w-full object-contain"
+              src="{{ asset('assets/fronte/public/images/sells-by-country.png') }}"
+            />
+          </div>
+          <div class="tab-content-panel" data-tab-panel="1">
+            <img class="w-full object-contain" src="{{ asset('assets/fronte/public/images/collaboration.png') }}" />
+          </div>
+          <div class="tab-content-panel" data-tab-panel="2">
+            <img
+              class="w-full object-contain"
+              src="{{ asset('assets/fronte/public/images/sells-by-country.png') }}"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 lg:col-5 lg:order-1 lg:mt-0">
+        <div class="text-container">
+          <h2 class="lg:text-4xl">
+            Prevent failure from to impacting your reputation
+          </h2>
+          <p class="mt-4">
+            Our platform helps you build secure onboarding authentication
+            experiences that retain and engage your users. We build the
+            infrastructure, you can.
+          </p>
+          <ul class="tab-nav -ml-4 mt-8 border-b-0" data-tab-nav>
+            <li class="tab-nav-item active" data-tab="0">
+              <img class="mr-3" src="{{ asset('assets/fronte/public/images/icons/drop.svg') }}" alt="" />
+              Habit building essential choose habit
+            </li>
+            <li class="tab-nav-item" data-tab="1">
+              <img class="mr-3" src="{{ asset('assets/fronte/public/images/icons/brain.svg') }}" alt="" />
+              Get an overview of Habit Calendars.
+            </li>
+            <li class="tab-nav-item" data-tab="2">
+              <img class="mr-3" src="{{ asset('assets/fronte/public/images/icons/timer.svg') }}" alt="" />
+              Start building with Habitify platform
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row gx-5 mt-12 items-center lg:mt-0">
+      <div class="lg:col-7">
+        <div class="relative">
+          <img class="w-full object-contain" src="{{ asset('assets/fronte/public/images/collaboration.png') }}" />
+          <img
+            class="absolute bottom-6 left-1/2 -z-[1] -translate-x-1/2"
+            src="{{ asset('assets/fronte/public/images/shape.svg') }}"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="mt-6 lg:col-5 lg:mt-0">
+        <div class="text-container">
+          <h2 class="lg:text-4xl">
+            Accept payments any country in this whole universe
+          </h2>
+          <p class="mt-4">
+            Donec sollicitudin molestie malesda. Donec sollitudin molestie
+            malesuada. Mauris pellentesque nec, egestas non nisi. Cras ultricies
+            ligula sed
+          </p>
+          <ul class="mt-6 text-dark lg:-ml-4">
+            <li class="mb-2 flex items-center rounded px-4">
+              <img
+                class="mr-3"
+                src="{{ asset('assets/fronte/public/images/icons/checkmark-circle.svg') }}"
+                alt=""
+              />
+              Supporting more than 119 country world
+            </li>
+            <li class="mb-2 flex items-center rounded px-4">
+              <img
+                class="mr-3"
+                src="{{ asset('assets/fronte/public/images/icons/checkmark-circle.svg') }}"
+                alt=""
+              />
+              Open transaction with more than currencies
+            </li>
+            <li class="flex items-center rounded px-4">
+              <img
+                class="mr-3"
+                src="{{ asset('assets/fronte/public/images/icons/checkmark-circle.svg') }}"
+                alt=""
+              />
+              Customer Service with 79 languages
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="row gx-5 mt-12 items-center lg:mt-0">
+      <div class="lg:col-7 lg:order-2">
+        <div class="video pb-5 pr-9">
+          <div class="video-thumbnail overflow-hidden rounded-2xl">
+            <img
+              class="w-full object-contain"
+              src="{{ asset('assets/fronte/public/images/intro-thumbnail.png') }}"
+              alt=""
+            />
+            <button class="video-play-btn">
+              <img src="{{ asset('assets/fronte/public/images/icons/play-icon.svg') }}" alt="" />
+            </button>
+          </div>
+          <div
+            class="video-player absolute left-0 top-0 z-10 hidden h-full w-full"
+          >
+            <iframe
+              class="h-full w-full"
+              allowfullscreen=""
+              src="https://www.youtube.com/embed/g3-VxLQO7do?autoplay=1"
+            ></iframe>
+          </div>
+          <img
+            class="intro-shape absolute bottom-0 right-0 -z-[1]"
+            src="{{ asset('assets/fronte/public/images/shape.svg') }}"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="mt-6 lg:col-5 lg:order-1 lg:mt-0">
+        <div class="text-container">
+          <h2 class="lg:text-4xl">Accountability that works for you</h2>
+          <p class="mt-4">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi
+            egestas Werat viverra id et aliquet. vulputate egestas sollicitudin
+            .
+          </p>
+          <button class="btn btn-white mt-6">know about us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ./end Services -->
+
+<!-- Reviews -->
+<section class="reviews">
+  <div class="container">
+    <div class="row justify-between">
+      <div class="lg:col-6">
+        <h2>Our customers have nice things to say about us</h2>
+      </div>
+      <div class="lg:col-4">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi egestas
+          Werat viverra id et aliquet. vulputate egestas sollicitudin .
+        </p>
+      </div>
+    </div>
+    <div class="row mt-10">
+      <div class="col-12">
+        <div class="swiper reviews-carousel">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="review">
+                <div class="review-author-avatar bg-gradient">
+                  <img src="{{ asset('assets/fronte/public/images/users/user-5.png') }}" alt="" />
+                </div>
+                <h4 class="mb-2">Courtney Henry</h4>
+                <p class="mb-4 text-[#666]">microsoft corp</p>
+                <p>
+                  Our platform helps build secure onboarding authentica
+                  experiences & engage your users. We build .
+                </p>
+                <div
+                  class="review-rating mt-6 flex items-center justify-center space-x-2.5"
+                >
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star-white.svg') }}" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="review">
+                <div class="review-author-avatar bg-gradient">
+                  <img src="{{ asset('assets/fronte/public/images/users/user-2.png') }}" alt="" />
+                </div>
+                <h4 class="mb-2">Ronald Richards</h4>
+                <p class="mb-4 text-[#666]">meta limited</p>
+                <p>
+                  Our platform helps build secure onboarding authentica
+                  experiences & engage your users. We build .
+                </p>
+                <div
+                  class="review-rating mt-6 flex items-center justify-center space-x-2.5"
+                >
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star-white.svg') }}" alt="" />
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="review">
+                <div class="review-author-avatar bg-gradient">
+                  <img src="{{ asset('assets/fronte/public/images/users/user-6.png') }}" alt="" />
+                </div>
+                <h4 class="mb-2">Bessie Cooper</h4>
+                <p class="mb-4 text-[#666]">apple inc ltd</p>
+                <p>
+                  Our platform helps build secure onboarding authentica
+                  experiences & engage your users. We build .
+                </p>
+                <div
+                  class="review-rating mt-6 flex items-center justify-center space-x-2.5"
+                >
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star.svg') }}" alt="" />
+                  <img src="{{ asset('assets/fronte/public/images/icons/star-white.svg') }}" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- If we need pagination -->
+          <div
+            class="swiper-pagination reviews-carousel-pagination !bottom-0"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Reviews -->
+
+<!-- Call To action -->
+<section class="px-5 py-20 xl:py-[120px]">
+  <div class="container">
+    <div
+      class="bg-gradient row justify-center rounded-b-[80px] rounded-t-[20px] px-[30px] pb-[75px] pt-16"
+    >
+      <div class="lg:col-11">
+        <div class="row">
+          <div class="lg:col-7">
+            <h2 class="h1 text-white">Helping teams in the world with focus</h2>
+            <a class="btn btn-white mt-8" href="#">Download The Theme</a>
+          </div>
+          <div class="mt-8 lg:col-5 lg:mt-0">
+            <p class="text-white">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi
+              egestas Werat viverra id et aliquet. vulputate egestas
+              sollicitudin .
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
